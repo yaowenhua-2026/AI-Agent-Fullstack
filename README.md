@@ -11,7 +11,7 @@
 | Week 01 | JVM 与类加载 | 内存结构、对象分配、GC、类加载、链表与数组练习 | [README](week01_jvm/README.md) |
 | Week 02 | Java 并发编程 | 线程、synchronized、volatile、CAS、AQS、并发练习 | [README](week02_concurrency/README.md) |
 | Week 03 | 线程池与并发进阶 | 阻塞队列、线程池、拒绝策略、CompletableFuture、ThreadLocal | [README](week03_thread_pool/README.md) |
-| Week 04 | 暂无内容 | 尚未上传对应目录 | — |
+| Week 04 | 并发综合实战与阶段测验 | 生产者—消费者、BlockingQueue、线程池、优雅停止、JMeter 压测、JVM/并发面试题 | [README](week04_concurrency_practice/README.md) |
 | Week 05 | MySQL 索引与优化 | B+ 树、聚簇索引、最左前缀、索引失效、EXPLAIN | [README](week05_mysql_indexes/README.md) |
 | Week 06 | SQL 优化实践 | 聚合、关联、分页、批量操作、数据库设计 | [README](week06_sql_optimization/README.md) |
 | Week 07 | Redis 基础 | 数据类型、过期与淘汰、持久化、主从与哨兵、Lua | [README](week07_redis_basics/README.md) |
@@ -28,7 +28,9 @@ weekNN_topic/
 ├── README.md       # 本周总结与知识点速查
 ├── notes/          # 专题笔记
 ├── code/           # 实验或示例代码（如有）
-└── leetcode/       # 算法练习（如有）
+├── leetcode/       # 算法练习（如有）
+├── reports/        # 测验、压测报告与截图（如有）
+└── diagrams/       # 思维导图、架构图源文件（如有）
 ```
 
 历史目录中的 `lettcode`、`leet_code`、`LeetCode`、`Leetcode` 已统一为 `leetcode`。部分早期算法练习保留 `.txt` 或单个汇总文件的原始形式。
