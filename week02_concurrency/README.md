@@ -44,11 +44,15 @@
 | 226 | 翻转二叉树 | 简单 | 递归 |
 
 ## 实验代码
-- ThreadStateDemo.java - 线程状态转换演示
-- DeadlockDemo.java - 死锁演示
-- VisibilityDemo.java - volatile 可见性演示
-- SpinLock.java - 手写自旋锁
-- ThreadPoolConfigDemo.java - 线程池参数验证
+
+- `ThreadDemo.java`：线程创建与基本使用
+- `SyncDemo.java`：synchronized 同步演示
+- `DeadlockDemo.java`：死锁演示，可配合 `jstack` 分析
+- `VisibilityDemo.java`：volatile 可见性演示
+- `CASDemo.java`：CAS 原子操作演示
+- `SpinLock.java`、`SpinLockTest.java`：手写自旋锁及测试
+
+算法练习位于 [`leetcode/`](leetcode/)，专题笔记位于 [`notes/`](notes/)。
 
 ## 关键收获
 1. 锁升级是 JVM 优化，从轻到重

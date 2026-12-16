@@ -1,6 +1,5 @@
 ### 5. Spring事件机制.md
 
-```markdown
 # Spring 事件机制
 
 ## 学习时间
@@ -19,6 +18,8 @@
 ---
 
 ## 二、代码结构
+
+```text
 com.yll.myspringstarter/
 ├── event/
 │ └── UserRegisterEvent.java # 事件类
@@ -28,8 +29,7 @@ com.yll.myspringstarter/
 │ └── UserRegisterListener3.java # 监听器（条件过滤）
 └── service/
 └── UserService.java # 事件发布者
-
-text
+```
 
 ---
 
@@ -51,8 +51,11 @@ public class UserRegisterEvent extends ApplicationEvent {
     public String getUsername() { return username; }
     public String getEmail() { return email; }
 }
-3.2 事件发布者
-java
+```
+
+### 3.2 事件发布者
+
+```java
 @Service
 public class UserService {
     @Autowired
@@ -67,10 +70,13 @@ public class UserService {
         eventPublisher.publishEvent(event);
     }
 }
-3.3 监听器实现方式
-方式一：@EventListener 注解（推荐）
+```
 
-java
+### 3.3 监听器实现方式
+
+#### 方式一：@EventListener 注解（推荐）
+
+```java
 @Component
 public class UserRegisterListener {
     
@@ -89,9 +95,11 @@ public class UserRegisterListener {
         System.out.println("记录日志: 用户 " + event.getUsername() + " 注册成功");
     }
 }
-方式二：实现 ApplicationListener 接口
+```
 
-java
+#### 方式二：实现 ApplicationListener 接口
+
+```java
 @Component
 public class UserRegisterListener2 implements ApplicationListener<UserRegisterEvent> {
     @Override
@@ -99,9 +107,11 @@ public class UserRegisterListener2 implements ApplicationListener<UserRegisterEv
         System.out.println("【接口方式】用户注册: " + event.getUsername());
     }
 }
-方式三：条件过滤
+```
 
-java
+#### 方式三：条件过滤
+
+```java
 public class UserRegisterListener3 {
     
     @EventListener(condition = "#event.username.startsWith('admin')")
@@ -109,38 +119,57 @@ public class UserRegisterListener3 {
         System.out.println("【管理员注册特殊处理】" + event.getUsername());
     }
 }
-四、运行结果
-text
+```
+
+## 四、运行结果
+
+```text
 === 执行注册逻辑：保存用户 张三 到数据库 ===
 【监听器1】发送欢迎邮件给: zhangsan@example.com
 【监听器2】赠送优惠券给: 张三
 【监听器3】记录日志: 用户 张三 注册成功
 【监听器4（接口方式）】用户注册: 张三
 === 注册完成，事件已发布 ===
-五、三种监听方式对比
-方式	优点	缺点	使用场景
-@EventListener	简单灵活，可多方法	需要 Spring 4.2+	最常用
-ApplicationListener	类型安全，泛型明确	每个事件需单独实现类	需要明确类型时
-@EventListener + condition	支持条件过滤	表达式语法	需要条件判断时
-六、高级特性
-6.1 条件过滤
-java
+```
+
+## 五、三种监听方式对比
+
+| 方式 | 优点 | 缺点 | 使用场景 |
+| --- | --- | --- | --- |
+| @EventListener | 简单灵活，可多方法 | 需要 Spring 4.2+ | 最常用 |
+| ApplicationListener | 类型安全，泛型明确 | 每个事件需单独实现类 | 需要明确类型时 |
+| @EventListener + condition | 支持条件过滤 | 表达式语法 | 需要条件判断时 |
+
+## 六、高级特性
+
+### 6.1 条件过滤
+
+```java
 @EventListener(condition = "#event.username.startsWith('admin')")
-6.2 异步监听（需加 @EnableAsync）
-java
+```
+
+### 6.2 异步监听（需加 @EnableAsync）
+
+```java
 @Async
 @EventListener
 public void handleAsync(UserRegisterEvent event) {
     // 异步处理
 }
-6.3 事务事件（需加 @TransactionalEventListener）
-java
+```
+
+### 6.3 事务事件（需加 @TransactionalEventListener）
+
+```java
 @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
 public void handleAfterCommit(UserRegisterEvent event) {
     // 事务提交后执行
 }
-七、执行流程
-text
+```
+
+## 七、执行流程
+
+```text
 UserService.register()
     ↓
 保存用户到数据库
@@ -156,27 +185,32 @@ UserRegisterListener.handleSendCoupon()
 UserRegisterListener.handleLog()
 UserRegisterListener2.onApplicationEvent()
 UserRegisterListener3.handleAdminRegister()（条件满足时）
-八、事件机制 vs 直接调用
-对比	事件机制	直接调用
-耦合度	低	高
-扩展性	新增监听器无需改代码	需要修改调用代码
-调试	较难跟踪	容易
-适用场景	多步骤、可扩展业务	简单、固定流程
-九、面试速答
-问题	答案
-Spring 事件机制是什么？	观察者模式，用于解耦业务逻辑
-核心组件有哪些？	事件、发布器、监听器
-如何发布事件？	注入 ApplicationEventPublisher，调用 publishEvent
-如何监听事件？	@EventListener 或 ApplicationListener
-如何条件过滤？	@EventListener(condition = "...#event.xxx")
-如何异步处理？	@Async + @EventListener + @EnableAsync
-text
+```
+
+## 八、事件机制 vs 直接调用
+
+| 对比 | 事件机制 | 直接调用 |
+| --- | --- | --- |
+| 耦合度 | 低 | 高 |
+| 扩展性 | 新增监听器无需改代码 | 需要修改调用代码 |
+| 调试 | 较难跟踪 | 容易 |
+| 适用场景 | 多步骤、可扩展业务 | 简单、固定流程 |
+
+## 九、面试速答
+
+| 问题 | 答案 |
+| --- | --- |
+| Spring 事件机制是什么？ | 观察者模式，用于解耦业务逻辑 |
+| 核心组件有哪些？ | 事件、发布器、监听器 |
+| 如何发布事件？ | 注入 ApplicationEventPublisher，调用 publishEvent |
+| 如何监听事件？ | @EventListener 或 ApplicationListener |
+| 如何条件过滤？ | @EventListener(condition = "...#event.xxx") |
+| 如何异步处理？ | @Async + @EventListener + @EnableAsync |
 
 ---
 
 ### 6. LeetCode图算法.md
 
-```markdown
 # LeetCode 图算法
 
 ## 学习时间
@@ -234,12 +268,17 @@ class Solution {
         dfs(grid, i, j - 1);
     }
 }
-三、腐烂的橘子（LeetCode 994）
-题目描述
+```
+
+## 三、腐烂的橘子（LeetCode 994）
+
+### 题目描述
+
 每分钟，腐烂的橘子会将其上下左右四个方向的新鲜橘子腐烂。返回直到单元格中没有新鲜橘子为止所必须经过的最小分钟数。
 
-代码实现
-java
+### 代码实现
+
+```java
 class Solution {
     public int orangesRotting(int[][] grid) {
         int m = grid.length;
@@ -286,8 +325,11 @@ class Solution {
         return fresh == 0 ? minutes : -1;
     }
 }
-四、DFS 模板（网格图）
-java
+```
+
+## 四、DFS 模板（网格图）
+
+```java
 void dfs(int[][] grid, int i, int j) {
     if (越界 || 不是目标) return;
     标记已访问;
@@ -296,8 +338,11 @@ void dfs(int[][] grid, int i, int j) {
     dfs(grid, i, j+1);
     dfs(grid, i, j-1);
 }
-五、BFS 模板（最短路径）
-java
+```
+
+## 五、BFS 模板（最短路径）
+
+```java
 Queue<int[]> queue = new LinkedList<>();
 queue.offer(start);
 visited[start] = true;
@@ -316,7 +361,11 @@ while (!queue.isEmpty()) {
     }
     step++;
 }
-六、完成确认
-序号	题目	状态
-1	200. 岛屿数量	✅
-2	994. 腐烂的橘子	✅
+```
+
+## 六、完成确认
+
+| 序号 | 题目 | 状态 |
+| --- | --- | --- |
+| 1 | 200. 岛屿数量 | ✅ |
+| 2 | 994. 腐烂的橘子 | ✅ |

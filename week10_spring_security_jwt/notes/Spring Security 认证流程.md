@@ -1,5 +1,5 @@
 文件1：Spring Security 认证流程.md
-markdown
+
 # Spring Security 认证流程
 
 ## 学习时间
@@ -8,6 +8,8 @@ markdown
 ---
 
 ## 一、认证流程图
+
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │ Spring Security 认证流程 │
 ├─────────────────────────────────────────────────────────────────────────────┤
@@ -62,8 +64,7 @@ markdown
 │ └──────────────────────────────────────────────────────────────────────┘ │
 │ │
 └─────────────────────────────────────────────────────────────────────────────┘
-
-text
+```
 
 ---
 
@@ -104,8 +105,11 @@ public Authentication attemptAuthentication(HttpServletRequest request,
     
     return this.getAuthenticationManager().authenticate(authRequest);
 }
-4.2 DaoAuthenticationProvider
-java
+```
+
+### 4.2 DaoAuthenticationProvider
+
+```java
 // 加载用户
 protected final UserDetails retrieveUser(String username, 
         UsernamePasswordAuthenticationToken authentication) {
@@ -120,15 +124,21 @@ protected void additionalAuthenticationChecks(UserDetails userDetails,
         throw new BadCredentialsException("Bad credentials");
     }
 }
-4.3 认证成功后存储
-java
+```
+
+### 4.3 认证成功后存储
+
+```java
 // 认证成功后
 SecurityContextHolder.getContext().setAuthentication(authResult);
 
 // 后续获取
 Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-五、自定义配置
-java
+```
+
+## 五、自定义配置
+
+```java
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
@@ -152,26 +162,36 @@ public class SecurityConfig {
         return http.build();
     }
 }
-六、两种认证模式对比
-模式	Session 模式	JWT 模式
-认证后返回	SessionId（自动写 Cookie）	JWT 字符串（JSON）
-存储位置	服务端 Session	前端 localStorage
-后续请求携带	Cookie 自动携带	Header: Authorization: Bearer <jwt>
-状态	有状态	无状态
-七、面试速答
-问题	答案
-UsernamePasswordAuthenticationFilter 的作用？	拦截登录请求，提取用户名密码，创建未认证 Token
-ProviderManager 如何找 Provider？	遍历，调用 supports() 判断
-密码比对的步骤？	additionalAuthenticationChecks() 中调用 PasswordEncoder.matches()
-密码不匹配抛什么异常？	BadCredentialsException
-SecurityContextHolder 存储机制？	ThreadLocal，同一请求线程可随时获取
-如何自定义登录路径和参数？	loginProcessingUrl()、usernameParameter()、passwordParameter()
-八、今日产出
-任务	状态
-理解 UsernamePasswordAuthenticationFilter	✅
-理解 ProviderManager 调度机制	✅
-理解 DaoAuthenticationProvider 认证逻辑	✅
-理解 SecurityContextHolder 存储机制	✅
-理解 Session vs JWT 模式	✅
-掌握自定义配置	✅
-绘制认证流程图	✅
+```
+
+## 六、两种认证模式对比
+
+| 模式 | Session 模式 | JWT 模式 |
+| --- | --- | --- |
+| 认证后返回 | SessionId（自动写 Cookie） | JWT 字符串（JSON） |
+| 存储位置 | 服务端 Session | 前端 localStorage |
+| 后续请求携带 | Cookie 自动携带 | Header: Authorization: Bearer <jwt> |
+| 状态 | 有状态 | 无状态 |
+
+## 七、面试速答
+
+| 问题 | 答案 |
+| --- | --- |
+| UsernamePasswordAuthenticationFilter 的作用？ | 拦截登录请求，提取用户名密码，创建未认证 Token |
+| ProviderManager 如何找 Provider？ | 遍历，调用 supports() 判断 |
+| 密码比对的步骤？ | additionalAuthenticationChecks() 中调用 PasswordEncoder.matches() |
+| 密码不匹配抛什么异常？ | BadCredentialsException |
+| SecurityContextHolder 存储机制？ | ThreadLocal，同一请求线程可随时获取 |
+| 如何自定义登录路径和参数？ | loginProcessingUrl()、usernameParameter()、passwordParameter() |
+
+## 八、今日产出
+
+| 任务 | 状态 |
+| --- | --- |
+| 理解 UsernamePasswordAuthenticationFilter | ✅ |
+| 理解 ProviderManager 调度机制 | ✅ |
+| 理解 DaoAuthenticationProvider 认证逻辑 | ✅ |
+| 理解 SecurityContextHolder 存储机制 | ✅ |
+| 理解 Session vs JWT 模式 | ✅ |
+| 掌握自定义配置 | ✅ |
+| 绘制认证流程图 | ✅ |

@@ -39,25 +39,31 @@ public synchronized T take() throws InterruptedException {
     notifyAll();
     return item;
 }
-关键点
+```
 
-synchronized 保证线程安全
-wait() 阻塞并释放锁
-notifyAll() 唤醒所有线程
-while 防止虚假唤醒
-四、常见实现
-队列	有界	锁	数据结构
-ArrayBlockingQueue	有界	单锁	数组
-LinkedBlockingQueue	可选	双锁	链表
-SynchronousQueue	容量0	无	直接交换
-PriorityBlockingQueue	无界	单锁	堆
-五、线程池中的应用
+### 关键点
+
+- synchronized 保证线程安全
+- wait() 阻塞并释放锁
+- notifyAll() 唤醒所有线程
+- while 防止虚假唤醒
+
+## 四、常见实现
+| 队列 | 有界 | 锁 | 数据结构 |
+|------|------|----|----------|
+| ArrayBlockingQueue | 有界 | 单锁 | 数组 |
+| LinkedBlockingQueue | 可选 | 双锁 | 链表 |
+| SynchronousQueue | 容量0 | 无 | 直接交换 |
+| PriorityBlockingQueue | 无界 | 单锁 | 堆 |
+
+## 五、线程池中的应用
 
 提交任务 → 核心线程忙 → 进入队列 → 队列满 → 创建非核心线程 → 队列空消费者阻塞
 
-六、关键知识点
-生产者消费者模型
-put/take 阻塞机制
-while 防止虚假唤醒
-队列实现差异
-线程池中的任务队列
+## 六、关键知识点
+
+- 生产者消费者模型
+- put/take 阻塞机制
+- while 防止虚假唤醒
+- 队列实现差异
+- 线程池中的任务队列

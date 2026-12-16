@@ -1,6 +1,5 @@
 JWT 集成.md
 
-```markdown
 # JWT 集成
 
 ## 学习时间
@@ -9,6 +8,8 @@ JWT 集成.md
 ---
 
 ## 一、项目结构
+
+```text
 spring-security-jwt-demo/
 ├── config/
 │ └── SecurityConfig.java # 安全配置（禁用Session、JWT过滤器）
@@ -32,8 +33,7 @@ spring-security-jwt-demo/
 ├── application.yaml # 配置文件
 ├── schema.sql # 表结构
 └── data.sql # 测试数据
-
-text
+```
 
 ---
 
@@ -53,6 +53,8 @@ text
 ---
 
 ## 三、认证流程
+
+```text
 用户登录（POST /auth/login）
 ↓
 
@@ -75,8 +77,7 @@ JwtAuthenticationFilter 拦截请求，解析并验证 Token
 ↓
 
 请求放行，进入业务接口
-
-text
+```
 
 ---
 
@@ -89,12 +90,15 @@ text
     .sessionCreationPolicy(SessionCreationPolicy.STATELESS)  // 无状态
 )
 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
+```
+
 STATELESS：不创建 Session，每次请求都依赖 JWT 认证
 
 addFilterBefore：在 Spring Security 默认认证过滤器之前插入 JWT 过滤器
 
-4.2 JwtAuthenticationFilter 核心逻辑
-java
+### 4.2 JwtAuthenticationFilter 核心逻辑
+
+```java
 String authHeader = request.getHeader("Authorization");
 if (authHeader != null && authHeader.startsWith("Bearer ")) {
     String token = authHeader.substring(7);
@@ -108,8 +112,11 @@ if (authHeader != null && authHeader.startsWith("Bearer ")) {
     }
 }
 filterChain.doFilter(request, response);
-4.3 JWT 生成
-java
+```
+
+### 4.3 JWT 生成
+
+```java
 public String generateToken(Long userId, String username, List<String> roles) {
     Map<String, Object> claims = new HashMap<>();
     claims.put("userId", userId);
@@ -122,9 +129,13 @@ public String generateToken(Long userId, String username, List<String> roles) {
         .signWith(getSignKey(), SignatureAlgorithm.HS256)
         .compact();
 }
-五、测试接口
-5.1 登录请求
-bash
+```
+
+## 五、测试接口
+
+### 5.1 登录请求
+
+```http
 POST /auth/login
 Content-Type: application/json
 
@@ -132,24 +143,36 @@ Content-Type: application/json
     "username": "admin",
     "password": "123456"
 }
-5.2 登录响应
-json
+```
+
+### 5.2 登录响应
+
+```json
 {
     "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
     "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
 }
-5.3 携带 Token 访问受保护接口
-bash
+```
+
+### 5.3 携带 Token 访问受保护接口
+
+```http
 GET /api/orders
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
-六、配置文件
-yaml
+```
+
+## 六、配置文件
+
+```yaml
 jwt:
   secret: "404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970"
   expiration: 3600000          # 1 小时
   refresh-expiration: 604800000 # 7 天
-七、Token 刷新机制
-text
+```
+
+## 七、Token 刷新机制
+
+```text
 Access Token 过期（7天内的过期）
    ↓
 使用 Refresh Token 调用 /auth/refresh
@@ -159,25 +182,35 @@ Access Token 过期（7天内的过期）
 生成新的 Access Token
    ↓
 返回新 Token 给前端
-八、JWT vs Session 对比
-对比项	Session	JWT
-存储位置	服务端	客户端
-状态	有状态	无状态
-分布式支持	需共享 Session	天然支持
-注销	删除 Session	需黑名单或短过期
-性能	查 Session 有开销	解析 Token 无状态
-适用场景	单体应用	微服务、前后端分离
-九、常见异常处理
-异常	含义
-ExpiredJwtException	Token 已过期
-MalformedJwtException	Token 格式错误
-SignatureException	签名验证失败
-UnsupportedJwtException	不支持的 Token
-IllegalArgumentException	Token 参数异常
-十、今日产出
-任务	状态
-JWT 工具类（生成、解析、刷新）	✅
-JWT 认证过滤器	✅
-登录接口集成 JWT	✅
-无状态 Security 配置	✅
-配置文件与数据初始化	✅
+```
+
+## 八、JWT vs Session 对比
+
+| 对比项 | Session | JWT |
+| --- | --- | --- |
+| 存储位置 | 服务端 | 客户端 |
+| 状态 | 有状态 | 无状态 |
+| 分布式支持 | 需共享 Session | 天然支持 |
+| 注销 | 删除 Session | 需黑名单或短过期 |
+| 性能 | 查 Session 有开销 | 解析 Token 无状态 |
+| 适用场景 | 单体应用 | 微服务、前后端分离 |
+
+## 九、常见异常处理
+
+| 异常 | 含义 |
+| --- | --- |
+| ExpiredJwtException | Token 已过期 |
+| MalformedJwtException | Token 格式错误 |
+| SignatureException | 签名验证失败 |
+| UnsupportedJwtException | 不支持的 Token |
+| IllegalArgumentException | Token 参数异常 |
+
+## 十、今日产出
+
+| 任务 | 状态 |
+| --- | --- |
+| JWT 工具类（生成、解析、刷新） | ✅ |
+| JWT 认证过滤器 | ✅ |
+| 登录接口集成 JWT | ✅ |
+| 无状态 Security 配置 | ✅ |
+| 配置文件与数据初始化 | ✅ |

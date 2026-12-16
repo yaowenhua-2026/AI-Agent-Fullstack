@@ -27,11 +27,14 @@ try {
 } finally {
     tl.remove();
 }
-六、线程池风险
+```
+
+## 六、线程池风险
 
 线程复用 → 更容易泄漏
 
-七、面试速记
-原理：ThreadLocalMap
-泄漏原因：key=null，value还在
-解决：remove()
+## 七、面试速记
+
+- 原理：ThreadLocalMap
+- 泄漏原因：key=null，value还在
+- 解决：remove()

@@ -19,3 +19,4 @@
 ```java
 CompletableFuture.supplyAsync(() -> "结果");
 CompletableFuture.runAsync(() -> System.out.println("执行"));
+```

@@ -23,11 +23,11 @@
 ## 6. LeetCode 实践（本周 5 题）
 | 文件 | 题目 | 核心思路 |
 |------|------|-----------|
-| hasCycle1.java | 链表环判断 | 快慢指针，Floyd 判圈算法 |
-| twoSum.java | 两数之和 | 哈希表存值 |
-| reverseLinkedList.java | 反转链表 | 迭代 & 递归 |
-| maxSubArray.java | 最大子数组和 | 动态规划 |
-| climbStairs.java | 爬楼梯 | 动态规划 / Fibonacci |
+| `hasCycle1.java` | 环形链表 | 快慢指针，Floyd 判圈算法 |
+| `twosum1.java` | 两数之和 | 哈希表存值 |
+| `ReverseLinkedList.java` | 反转链表 | 迭代与递归 |
+| `MergeTwoLists1.java` | 合并两个有序链表 | 双指针与虚拟头节点 |
+| `RemoveNthFromEnd.java` | 删除链表的倒数第 N 个节点 | 快慢指针 |
 
 - 每题上传单独 Java 文件到 `code/` 文件夹
 
