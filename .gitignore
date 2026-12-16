@@ -1,0 +1,26 @@
+# Java 构建产物
+target/
+out/
+build/
+*.class
+*.jar
+*.war
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# 日志与临时文件
+*.log
+logs/
+tmp/
+temp/
+
+# 操作系统
+.DS_Store
+Thumbs.db
+Desktop.ini
